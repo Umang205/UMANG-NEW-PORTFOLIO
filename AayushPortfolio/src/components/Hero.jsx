@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, ChevronDown } from 'lucide-react';
+import profilePic from '../assets/Screenshot 2026-03-27 094256.png';
+import cvPdf from '../assets/CV_202603201641381542_12305833 (1).pdf';
 
 const greetings = [
   "Hello",      // English
@@ -137,7 +139,7 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.6 }}
             style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}
           >
-            <a href="/src/assets/CV_202603201641381542_12305833 (1).pdf" download="Ayush_Yadav_CV.pdf"
+            <a href={cvPdf} download="Umang_Dadhich_CV.pdf"
               className="glass-pane"
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: '0.75rem',
@@ -188,9 +190,9 @@ const Hero = () => {
           transition={{ duration: 1, delay: 0.8 }}
           className="profile-pic-container"
         >
-          {/* Replace src with the actual profile image from assets if available, generic placeholder for now */}
+          {/* Use imported profilePic for production compatibility */}
           <img
-            src="/src/assets/Screenshot 2026-03-27 094256.png"
+            src={profilePic}
             alt="Profile picture"
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             onError={(e) => {
